@@ -1,0 +1,6 @@
+name = "Weave"
+version = "1.0.0"
+defaultTargets = ["Weave"]
+
+[[lean_lib]]
+name = "Weave"

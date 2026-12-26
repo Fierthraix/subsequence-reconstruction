@@ -1,0 +1,15 @@
+175 choices of counts and strict majority quotas through total length 10
+11946 word and quota tests; 49794 distinct subword incidences
+No collisions. Literal deletion and matrix selection agree.
+Alternating counterexamples at the lower balanced quota verified through 6.
+58236 total word and quota combinations including zero quotas
+215 injective and 655 noninjective parameter choices through length 10
+Exact classification and explicit counterexamples verified on this range.
+k = 1 quota = 1 different decks = 2
+k = 2 quota = 2 different decks = 6
+k = 3 quota = 2 different decks = 20
+k = 4 quota = 3 different decks = 70
+k = 5 quota = 3 different decks = 252
+k = 6 quota = 4 different decks = 924
+k = 7 quota = 4 different decks = 3432
+Single differing subsequence and equality below full length checked for quotas 2 to 9.

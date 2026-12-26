@@ -1,0 +1,87 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Stock Lean release, implicit Init only. No mathlib or other packages.
+eae7b48d008c4c2d8c3d612576d8f42c1373e4ce151be53913a6337e786e54f7  Weave.lean
+def Weave.language : Weave.Word → Nat → Nat → Weave.Word → Prop :=
+fun w m n u => List.count false u = m ∧ List.count true u = n ∧ List.Sublist u w
+def Weave.Enough : Nat → Nat → Nat → Nat → Prop :=
+fun k h m n => k < 2 * m ∧ h < 2 * n ∨ k ≤ 2 * m ∧ n = h ∨ h ≤ 2 * n ∧ m = k
+def Weave.Valid : Nat → Nat → Nat → Nat → Prop :=
+fun k h m n =>
+  ∀ (w v : Weave.Word),
+    List.count false w = k →
+      List.count true w = h →
+        List.count false v = k →
+          List.count true v = h → (∀ (u : Weave.Word), Weave.language w m n u ↔ Weave.language v m n u) → w = v
+def Weave.sameData : {α : Type} → [DecidableEq α] → List α → List α → (α → Nat) → Prop :=
+fun {α} [DecidableEq α] w v q => ∀ (u : List α), (∀ (x : α), List.count x u = q x) → (u.Sublist w ↔ u.Sublist v)
+Weave.day24 (k : Nat) (w v : List Bool) (wa : List.count false w = k) (wb : List.count true w = k)
+  (va : List.count false v = k) (vb : List.count true v = k)
+  (e :
+    ∀ (u : List Bool), List.count false u = k / 2 + 1 → List.count true u = k / 2 + 1 → (u.Sublist w ↔ u.Sublist v)) :
+  w = v
+Weave.recover (w v : Weave.Word) (m n : Nat) (a : List.count false w = List.count false v)
+  (b : List.count true w = List.count true v) (c : m ≤ List.count false w) (d : n ≤ List.count true w)
+  (p : List.count false w < 2 * m) (q : List.count true w < 2 * n)
+  (e : ∀ (u : Weave.Word), Weave.language w m n u ↔ Weave.language v m n u) : w = v
+Weave.exact_threshold {k h m n : Nat} (hk : 1 ≤ k) (hh : 1 ≤ h) (hm : m ≤ k) (hn : n ≤ h) :
+  Weave.Valid k h m n ↔ Weave.Enough k h m n
+Weave.many_letters {α : Type} [DecidableEq α] (w v : List α) (q : α → Nat)
+  (hc : ∀ (x : α), List.count x w = List.count x v) (hi : ∀ (x : α), q x ≤ List.count x w)
+  (ok : ∀ (a b : α), a ≠ b → Weave.Enough (List.count a w) (List.count b w) (q a) (q b)) (e : Weave.sameData w v q) :
+  w = v
+'Weave.read_deck' does not depend on any axioms
+'Weave.Stair.dualize' does not depend on any axioms
+'Weave.Sim.dualize' does not depend on any axioms
+'Weave.Stair.reverse' depends on axioms: [propext, Quot.sound]
+'Weave.Pick.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Sim.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.pick_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.pick_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Window.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Window.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.ceiling' depends on axioms: [propext, Quot.sound]
+'Weave.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.no_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.conjecture24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.unique_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Pick.omit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Pick.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Pick.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Pick.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.Pick.fits' depends on axioms: [propext, Quot.sound]
+'Weave.Pick.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.sub_to_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.minor_to_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.day24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.half_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.split_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.split_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.invert_invert' does not depend on any axioms
+'Weave.invert_count' depends on axioms: [propext]
+'Weave.invert_lang' depends on axioms: [propext]
+'Weave.Valid.swap' depends on axioms: [propext]
+'Weave.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.fill' depends on axioms: [propext, Quot.sound]
+'Weave.project_count' depends on axioms: [propext]
+'Weave.lift_pair' depends on axioms: [propext, Quot.sound]
+'Weave.send_pair' depends on axioms: [propext, Quot.sound]
+'Weave.pairs_determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weave.many_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean build passed. All 55 axiom reports checked.
